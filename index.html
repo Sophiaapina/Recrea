@@ -43,7 +43,7 @@
     .btn-outline:hover { background: white; color: var(--green); }
     .menu-toggle { display: none; background: none; border: 0; color: var(--green); font-size: 1.7rem; cursor: pointer; }
     .hero { min-height: 650px; display: grid; align-items: center; color: white; position: relative; isolation: isolate; overflow: hidden; background: var(--green); }
-    .hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url("assets/hero.jpg") center/cover; }
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url("assets/Galeria1.jpeg") center/cover; }
     .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(31,42,68,.93) 0%, rgba(31,42,68,.78) 48%, rgba(31,42,68,.18) 100%); }
     .hero-content { max-width: 690px; padding: 100px 0 115px; }
     .eyebrow { text-transform: uppercase; letter-spacing: .2em; font-weight: 800; font-size: .75rem; color: var(--gold); }
@@ -74,6 +74,11 @@
     .service-icon { width: 54px; height: 54px; border-radius: 16px; background: var(--green-light); display: grid; place-items: center; color: var(--green); font-size: 1.5rem; margin-bottom: 24px; }
     .service-card h3 { margin: 0 0 10px; color: var(--green); font-size: 1.22rem; }
     .service-card p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .catalog-cta { margin-top: 28px; padding: 26px 30px; border-radius: 20px; background: var(--green); color: white; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .catalog-cta strong, .catalog-cta span { display: block; }
+    .catalog-cta strong { font-size: 1.15rem; }
+    .catalog-cta span { color: rgba(255,255,255,.76); font-size: .92rem; margin-top: 4px; }
+    .catalog-cta .btn { background: var(--gold); color: var(--ink); white-space: nowrap; }
     .why-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; align-items: start; }
     .benefits { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .benefit { padding: 24px; border: 1px solid #E8EAF0; border-radius: 18px; }
@@ -83,9 +88,9 @@
     .gallery .section-kicker { color: var(--gold); }
     .gallery .section-title { color: white; }
     .gallery .section-lead { color: rgba(255,255,255,.72); }
-    .gallery-grid { display: grid; grid-template-columns: 1.2fr .8fr .8fr; gap: 16px; margin-top: 38px; }
-    .gallery-grid img { width: 100%; height: 300px; object-fit: cover; border-radius: 18px; }
-    .gallery-grid img:first-child { height: 300px; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 38px; }
+    .gallery-grid img { width: 100%; height: 260px; object-fit: cover; border-radius: 18px; }
+    .gallery-grid img:first-child { height: 260px; }
     .contact { background: var(--cream); }
     .contact-panel { background: white; border-radius: 28px; padding: clamp(28px, 5vw, 58px); display: grid; grid-template-columns: 1fr 1fr; gap: 50px; box-shadow: var(--shadow); }
     .contact-items { display: grid; gap: 20px; align-content: center; }
@@ -111,6 +116,7 @@
       .image-tag { left: 12px; }
       .section-head { display: block; }
       .service-grid { grid-template-columns: 1fr; }
+      .catalog-cta { align-items: flex-start; flex-direction: column; }
       .gallery-grid { grid-template-columns: 1fr 1fr; }
       .gallery-grid img:first-child { grid-column: span 2; }
     }
@@ -123,6 +129,7 @@
       .hero::after { background: linear-gradient(90deg, rgba(31,42,68,.93), rgba(31,42,68,.72)); }
       section { padding: 72px 0; }
       .checks, .benefits, .gallery-grid { grid-template-columns: 1fr; }
+      .catalog-cta { padding: 24px; }
       .gallery-grid img, .gallery-grid img:first-child { height: 245px; grid-column: auto; }
       .contact-cta { padding: 27px; }
     }
@@ -146,6 +153,7 @@
       <div class="nav-links" id="navLinks">
         <a href="#nosotros">Nosotros</a>
         <a href="#servicios">Servicios</a>
+        <a href="#catalogo">Productos</a>
         <a href="#ventajas">Ventajas</a>
         <a href="#galeria">Galería</a>
         <a href="#contacto">Contacto</a>
@@ -173,7 +181,7 @@
     <section id="nosotros">
       <div class="container about-grid">
         <div class="about-image">
-          <img src="assets/nosotros.jpg" alt="Tarimas de madera nuevas apiladas">
+          <img src="assets/Galeria2.jpeg" alt="Tarimas de madera nuevas apiladas">
           <div class="image-tag">RECREA <small>Reciclados y Tarimas</small></div>
         </div>
         <div class="about-copy">
@@ -220,6 +228,25 @@
       </div>
     </section>
 
+    <section class="catalog" id="catalogo">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="section-kicker">Opciones de producto</div><h2 class="section-title">Tarimas y madera para cada necesidad.</h2></div>
+          <p class="section-lead">Contamos con alternativas de madera nueva y reciclada. Cuéntanos qué requiere tu operación y te ayudamos a encontrar la opción adecuada.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card"><div class="service-icon">⌗</div><h3>Tarima de medida especial</h3><p>Fabricamos tarimas en las medidas que tu empresa necesita. Podemos revisar contigo dimensiones y especificaciones.</p></article>
+          <article class="service-card"><div class="service-icon">▤</div><h3>Madera importada de Estados Unidos</h3><p>Opción de madera importada para proyectos y requerimientos de tarimas.</p></article>
+          <article class="service-card"><div class="service-icon">▥</div><h3>Madera nacional</h3><p>Alternativa de madera nacional para fabricación y soluciones de embalaje.</p></article>
+          <article class="service-card"><div class="service-icon">▦</div><h3>Tarima de tacón híbrida</h3><p>Fabricada con una combinación de material nuevo y reciclado.</p></article>
+          <article class="service-card"><div class="service-icon">▧</div><h3>Tarima de polín</h3><p>Tarimas fabricadas con estructura de polín, de acuerdo con las necesidades de tu operación.</p></article>
+          <article class="service-card"><div class="service-icon">↻</div><h3>Tarima reciclada</h3><p>Una alternativa que aprovecha materiales y extiende su vida útil.</p></article>
+          <article class="service-card"><div class="service-icon">⟳</div><h3>Tarima reciclada de polín</h3><p>Opción reciclada elaborada con polín recuperado.</p></article>
+        </div>
+        <div class="catalog-cta"><div><strong>¿Necesitas una medida diferente?</strong><span>Fabricamos tarimas especiales según las dimensiones que nos solicites.</span></div><a class="btn btn-primary" href="#contacto">Cotizar una medida especial ↗</a></div>
+      </div>
+    </section>
+
     <section id="ventajas">
       <div class="container why-grid">
         <div>
@@ -242,9 +269,32 @@
         <h2 class="section-title">Madera que vuelve a ser útil.</h2>
         <p class="section-lead">Conoce algunos ejemplos de tarimas y materiales relacionados con nuestros servicios.</p>
         <div class="gallery-grid">
-          <img src="assets/galeria-1.jpg" alt="Detalle de madera de tarimas">
-          <img src="assets/galeria-2.jpg" alt="Tarimas nuevas">
-          <img src="assets/galeria-3.jpg" alt="Madera y tarimas recicladas">
+          <img src="assets/Galeria1.jpeg" alt="Fotografía 1 de trabajos y productos RECREA" loading="lazy">
+          <img src="assets/Galeria2.jpeg" alt="Fotografía 2 de trabajos y productos RECREA" loading="lazy">
+          <img src="assets/Galeria3.jpeg" alt="Fotografía 3 de trabajos y productos RECREA" loading="lazy">
+          <img src="assets/Galeria4.jpeg" alt="Fotografía 4 de trabajos y productos RECREA" loading="lazy">
+          <img src="assets/Galeria5.jpeg" alt="Fotografía 5 de trabajos y productos RECREA" loading="lazy">
+          <img src="assets/Galeria6.jpeg" alt="Fotografía 6 de trabajos y productos RECREA" loading="lazy">
+          <img src="assets/Galeria7.jpeg" alt="Fotografía 7 de trabajos y productos RECREA" loading="lazy">
+          <img src="assets/Galeria8.jpeg" alt="Fotografía 8 de trabajos y productos RECREA" loading="lazy">
+          <img src="assets/Galeria9.jpeg" alt="Fotografía 9 de trabajos y productos RECREA" loading="lazy">
+          <img src="assets/Galeria10.jpeg" alt="Fotografía 10 de trabajos y productos RECREA" loading="lazy">
+          <img src="assets/Galeria11.jpeg" alt="Fotografía 11 de trabajos y productos RECREA" loading="lazy">
+          <img src="assets/Galeria12.jpeg" alt="Fotografía 12 de trabajos y productos RECREA" loading="lazy">
+          <img src="assets/Galeria13.jpeg" alt="Fotografía 13 de trabajos y productos RECREA" loading="lazy">
+          <img src="assets/Galeria14.jpeg" alt="Fotografía 14 de trabajos y productos RECREA" loading="lazy">
+          <img src="assets/Galeria15.jpeg" alt="Fotografía 15 de trabajos y productos RECREA" loading="lazy">
+          <img src="assets/Galeria16.jpeg" alt="Fotografía 16 de trabajos y productos RECREA" loading="lazy">
+          <img src="assets/Galeria17.jpeg" alt="Fotografía 17 de trabajos y productos RECREA" loading="lazy">
+          <img src="assets/Galeria18.jpeg" alt="Fotografía 18 de trabajos y productos RECREA" loading="lazy">
+          <img src="assets/Galeria19.jpeg" alt="Fotografía 19 de trabajos y productos RECREA" loading="lazy">
+          <img src="assets/Galeria20.jpeg" alt="Fotografía 20 de trabajos y productos RECREA" loading="lazy">
+          <img src="assets/Galeria21.jpeg" alt="Fotografía 21 de trabajos y productos RECREA" loading="lazy">
+          <img src="assets/Galeria22.jpeg" alt="Fotografía 22 de trabajos y productos RECREA" loading="lazy">
+          <img src="assets/Galeria23.jpeg" alt="Fotografía 23 de trabajos y productos RECREA" loading="lazy">
+          <img src="assets/Galeria24.jpeg" alt="Fotografía 24 de trabajos y productos RECREA" loading="lazy">
+          <img src="assets/Galeria25.jpeg" alt="Fotografía 25 de trabajos y productos RECREA" loading="lazy">
+          <img src="assets/Galeria26.jpeg" alt="Fotografía 26 de trabajos y productos RECREA" loading="lazy">
         </div>
       </div>
     </section>
