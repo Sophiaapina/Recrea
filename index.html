@@ -30,12 +30,23 @@
     .topbar-inner { min-height: 38px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
     .topbar a { opacity: .9; }
     header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.94); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(31,42,68,.08); }
-    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 850; letter-spacing: .08em; color: var(--green); }
-    .brand-logo { width: 55px; height: 55px; object-fit: contain; display: block; flex: 0 0 auto; }
-    .brand small { display: block; color: var(--muted); font-size: .61rem; letter-spacing: .18em; font-weight: 650; margin-top: -3px; }
-    .nav-links { display: flex; align-items: center; gap: 30px; font-size: .92rem; font-weight: 650; color: #35415A; }
-    .nav-links a:hover { color: var(--green-2); }
+    .nav { min-height: 88px; display:flex; align-items:center; justify-content:space-between; gap:28px; }
+    .brand { display:flex; align-items:center; flex:0 0 auto; }
+    .brand-logo { width:164px; height:66px; object-fit:contain; display:block; }
+    .nav-links { display:flex; align-items:center; justify-content:center; gap:clamp(14px,1.8vw,27px); font-size:.88rem; font-weight:700; color:#35415A; }
+    .nav-links > a { position:relative; padding:10px 0; white-space:nowrap; }
+    .nav-links > a::after { content:""; position:absolute; left:0; right:100%; bottom:3px; height:2px; background:var(--gold); transition:right .2s ease; }
+    .nav-links > a:hover { color:var(--green); }
+    .nav-links > a:hover::after { right:0; }
+    .nav-more { position:relative; }
+    .nav-more summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:7px; padding:10px 0; white-space:nowrap; }
+    .nav-more summary::-webkit-details-marker { display:none; }
+    .nav-more summary::after { content:"⌄"; color:var(--gold); font-size:1rem; }
+    .nav-dropdown { position:absolute; top:calc(100% + 12px); right:0; width:220px; padding:10px; display:grid; gap:2px; background:#fff; border:1px solid #e8eaf0; border-radius:15px; box-shadow:0 18px 42px rgba(31,42,68,.16); }
+    .nav-dropdown a { padding:10px 12px; border-radius:9px; font-size:.88rem; }
+    .nav-dropdown a:hover { background:#F4F1E9; color:var(--green); }
+    .nav-links a:focus-visible,.nav-more summary:focus-visible { outline:3px solid #E67E2266; outline-offset:4px; border-radius:5px; }
+    .nav > .btn { flex:0 0 auto; padding:12px 17px; font-size:.85rem; white-space:nowrap; }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 13px 20px; border-radius: 999px; font-weight: 750; font-size: .92rem; transition: .2s ease; border: 1px solid transparent; }
     .btn-primary { background: var(--green); color: white; box-shadow: 0 8px 22px rgba(31,42,68,.18); }
     .btn-primary:hover { background: var(--green-2); transform: translateY(-2px); }
@@ -166,10 +177,15 @@
     @media (max-width:520px) { .quote-form .form-grid {grid-template-columns:1fr;} .floating-contact {right:14px;bottom:14px;} }
 
     @media (max-width: 820px) {
-      .nav-links { display: none; position: absolute; top: 78px; left: 0; right: 0; padding: 22px; background: white; flex-direction: column; align-items: stretch; gap: 18px; border-bottom: 1px solid #E8EAF0; }
-      .nav-links.open { display: flex; }
-      .menu-toggle { display: block; }
-      .nav > .btn { display: none; }
+      .nav { min-height:74px; flex-wrap:wrap; gap:12px; }
+      .brand-logo { width:145px; height:58px; }
+      .nav-links { display:none; position:absolute; top:100%; left:0; right:0; padding:14px 22px 22px; background:#fff; flex-direction:column; align-items:stretch; gap:3px; border-bottom:1px solid #E8EAF0; box-shadow:0 18px 28px rgba(31,42,68,.10); }
+      .nav-links.open { display:flex; }
+      .nav-links > a { padding:12px 8px; border-bottom:1px solid #f0f1f4; }
+      .nav-more summary { padding:12px 8px; }
+      .nav-dropdown { position:static; width:100%; box-shadow:none; border:0; border-radius:0; padding:0 0 8px 12px; }
+      .menu-toggle { display:block; margin-left:auto; width:44px; height:44px; border-radius:12px; background:#F4F1E9; font-size:1.5rem; }
+      .nav > .btn { display:none; }
       .hero { min-height: 590px; }
       .about-grid, .why-grid, .contact-panel { grid-template-columns: 1fr; gap: 38px; }
       .ht-panel { grid-template-columns:1fr; gap:28px; }
@@ -213,23 +229,27 @@
   <header>
     <nav class="container nav" aria-label="Navegación principal">
       <a class="brand" href="#inicio" aria-label="RECREA, inicio">
-        <img class="brand-logo" src="assets/logo.png" alt="Logo RECREA">
-        <span>RECREA<small>RECICLADOS Y TARIMAS</small></span>
+        <img class="brand-logo" src="assets/logo.png" alt="RECREA · Reciclados y Tarimas">
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
       <div class="nav-links" id="navLinks">
         <a href="#nosotros">Nosotros</a>
-        <a href="#filosofia">Misión y valores</a>
         <a href="#servicios">Servicios</a>
-        <a href="#tratamiento-ht">Tratamiento HT</a>
         <a href="#catalogo">Productos</a>
-        <a href="#ventajas">Ventajas</a>
-        <a href="#proceso">Cómo cotizar</a>
-        <a href="#preguntas">FAQ</a>
-        <a href="#galeria">Galería</a>
+        <details class="nav-more">
+          <summary>Explorar</summary>
+          <div class="nav-dropdown">
+            <a href="#filosofia">Misión y valores</a>
+            <a href="#tratamiento-ht">Tratamiento HT</a>
+            <a href="#ventajas">Ventajas</a>
+            <a href="#proceso">Cómo cotizar</a>
+            <a href="#preguntas">Preguntas frecuentes</a>
+            <a href="#galeria">Galería</a>
+          </div>
+        </details>
         <a href="#contacto">Contacto</a>
       </div>
-      <a class="btn btn-primary" href="#contacto">Solicitar información <span>↗</span></a>
+      <a class="btn btn-primary" href="#contacto">Solicitar cotización <span>↗</span></a>
     </nav>
   </header>
 
@@ -513,7 +533,13 @@
       links.classList.remove('open');
       toggle.setAttribute('aria-expanded', 'false');
       toggle.textContent = '☰';
+      const more = links.querySelector('.nav-more');
+      if (more) more.open = false;
     }));
+    document.addEventListener('click', event => {
+      const more = document.querySelector('.nav-more');
+      if (more && !more.contains(event.target)) more.open = false;
+    });
     document.getElementById('year').textContent = new Date().getFullYear();
 
     // Seleccionar el servicio HT al entrar desde su llamada a la acción
