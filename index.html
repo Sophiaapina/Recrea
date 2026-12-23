@@ -105,6 +105,34 @@
     footer { background: #172033; color: rgba(255,255,255,.7); padding: 28px 0; font-size: .82rem; }
     .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
     .footer-brand { color: white; font-weight: 850; letter-spacing: .1em; }
+
+    /* Experiencia interactiva RECREA */
+    .catalog { background: #fff; }
+    .catalog .service-card { position:relative; overflow:hidden; display:flex; flex-direction:column; min-height:245px; }
+    .catalog .service-card::before { content:""; position:absolute; inset:0 auto 0 0; width:4px; background:var(--gold); transform:scaleY(0); transform-origin:bottom; transition:transform .25s; }
+    .catalog .service-card:hover::before { transform:scaleY(1); }
+    .product-action { margin-top:auto; padding-top:20px; color:var(--green-2); font-weight:800; font-size:.88rem; display:inline-flex; gap:8px; align-items:center; }
+    .product-action:hover { color:var(--gold); }
+    .quote-form { display:grid; gap:14px; }
+    .quote-form label { display:grid; gap:6px; color:var(--green); font-size:.86rem; font-weight:750; }
+    .quote-form input,.quote-form select,.quote-form textarea { width:100%; border:1px solid #d9deea; border-radius:12px; padding:13px 14px; font:inherit; color:var(--ink); background:#fff; }
+    .quote-form input:focus,.quote-form select:focus,.quote-form textarea:focus { outline:3px solid rgba(230,126,34,.18); border-color:var(--gold); }
+    .quote-form .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .quote-form button { cursor:pointer; }
+    .gallery-grid button { border:0; padding:0; background:none; cursor:zoom-in; overflow:hidden; border-radius:18px; }
+    .gallery-grid img { transition:transform .45s ease, opacity .3s ease; }
+    .gallery-grid button:hover img { transform:scale(1.055); }
+    .lightbox { position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center; padding:28px; background:rgba(9,15,28,.94); }
+    .lightbox.open { display:flex; }
+    .lightbox img { max-width:min(1100px,92vw); max-height:82vh; object-fit:contain; border-radius:14px; }
+    .lightbox button { position:absolute; top:20px; right:24px; border:1px solid #ffffff66; color:white; background:#ffffff18; border-radius:50%; width:46px; height:46px; font-size:1.7rem; cursor:pointer; }
+    .reveal { opacity:0; transform:translateY(22px); transition:opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity:1; transform:none; }
+    .floating-contact { position:fixed; z-index:30; right:22px; bottom:22px; border-radius:999px; background:var(--gold); color:#1F2A44; padding:14px 20px; font-weight:850; box-shadow:0 10px 30px #10182835; }
+    .floating-contact:hover { transform:translateY(-3px); }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; animation:none!important; } .reveal {opacity:1;transform:none;} }
+    @media (max-width:520px) { .quote-form .form-grid {grid-template-columns:1fr;} .floating-contact {right:14px;bottom:14px;} }
+
     @media (max-width: 820px) {
       .nav-links { display: none; position: absolute; top: 78px; left: 0; right: 0; padding: 22px; background: white; flex-direction: column; align-items: stretch; gap: 18px; border-bottom: 1px solid #E8EAF0; }
       .nav-links.open { display: flex; }
@@ -351,6 +379,76 @@
       toggle.textContent = '☰';
     }));
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Enlaces de cotización personalizados desde cada producto
+    document.querySelectorAll('#catalogo .service-card').forEach(card => {
+      const product = card.querySelector('h3')?.textContent.trim();
+      if (!product) return;
+      const action = document.createElement('a');
+      action.className = 'product-action';
+      action.href = '#quoteProduct';
+      action.textContent = 'Cotizar este producto ↗';
+      action.addEventListener('click', () => {
+        const select = document.getElementById('quoteProduct');
+        if (select) select.value = product;
+      });
+      card.appendChild(action);
+    });
+
+    // Galería ampliable con navegación por teclado
+    const lightbox = document.createElement('div');
+    lightbox.className = 'lightbox';
+    lightbox.setAttribute('role','dialog');
+    lightbox.setAttribute('aria-modal','true');
+    lightbox.setAttribute('aria-label','Fotografía ampliada');
+    lightbox.innerHTML = '<button type="button" aria-label="Cerrar fotografía">×</button><img alt="Fotografía ampliada">';
+    document.body.appendChild(lightbox);
+    const lightboxImage = lightbox.querySelector('img');
+    const closeLightbox = () => lightbox.classList.remove('open');
+    lightbox.querySelector('button').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+    document.querySelectorAll('.gallery-grid img').forEach(img => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-label','Ampliar fotografía');
+      img.parentNode.insertBefore(button,img);
+      button.appendChild(img);
+      button.addEventListener('click', () => {
+        lightboxImage.src = img.src;
+        lightboxImage.alt = img.alt;
+        lightbox.classList.add('open');
+      });
+    });
+
+    // Aparición progresiva de secciones al desplazarse
+    const revealItems = document.querySelectorAll('section .section-head, section .service-card, section .benefit, section .about-copy, section .about-image, .gallery-grid button, .contact-panel > *');
+    revealItems.forEach(item => item.classList.add('reveal'));
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+      }), {threshold:.12});
+      revealItems.forEach(item => observer.observe(item));
+    } else revealItems.forEach(item => item.classList.add('visible'));
+
+    // Formulario que prepara un correo con los datos del cliente
+    document.getElementById('quoteForm')?.addEventListener('submit', event => {
+      event.preventDefault();
+      const product = document.getElementById('quoteProduct').value;
+      const qty = document.getElementById('quoteQty').value || 'No especificada';
+      const size = document.getElementById('quoteSize').value || 'No especificadas';
+      const details = document.getElementById('quoteDetails').value || 'Sin comentarios adicionales';
+      const subject = encodeURIComponent('Cotización RECREA - ' + product);
+      const body = encodeURIComponent('Hola, quiero solicitar una cotización.\n\nProducto o servicio: ' + product + '\nCantidad: ' + qty + '\nMedidas: ' + size + '\nDetalles: ' + details);
+      window.location.href = 'mailto:administracion@recicladoscreativos.com?subject=' + subject + '&body=' + body;
+    });
+
+    const floating = document.createElement('a');
+    floating.className = 'floating-contact';
+    floating.href = '#contacto';
+    floating.textContent = 'Cotizar ahora ↗';
+    floating.setAttribute('aria-label','Ir al formulario de cotización');
+    document.body.appendChild(floating);
   </script>
 </body>
 </html>
