@@ -338,19 +338,23 @@
               <a class="btn btn-primary" href="mailto:administracion@recicladoscreativos.com?subject=Solicitud%20de%20informaci%C3%B3n%20-%20RECREA">Enviar correo <span>↗</span></a>
             </div>
           </div>
-          <div class="contact-items">
-            <div class="contact-item">
-              <div class="service-icon">✉</div>
-              <div><strong>Correo electrónico</strong><a href="mailto:administracion@recicladoscreativos.com">administracion@recicladoscreativos.com</a></div>
-            </div>
-            <div class="contact-item">
-              <div class="service-icon">☎</div>
-              <div><strong>Teléfono</strong><a href="tel:+523311864500">+52 33 1186 4500</a></div>
-            </div>
-            <div class="contact-item">
-              <div class="service-icon">⌖</div>
-              <div><strong>Ubicación</strong><a href="https://www.google.com/maps/search/?api=1&query=Potrero%20San%20Antonio%20300%2C%20Valle%20de%20San%20Sebasti%C3%A1n%2C%20Tlajomulco%20de%20Z%C3%BA%C3%B1iga%2C%20Jalisco" target="_blank" rel="noopener">Potrero San Antonio 300, Valle de San Sebastián, Tlajomulco de Zúñiga, Jalisco</a></div>
-            </div>
+          <div>
+            <div class="section-kicker">Cotización a tu medida</div>
+            <h3 style="margin:0 0 14px;color:var(--green);font-size:1.45rem">Cuéntanos qué necesitas.</h3>
+            <form class="quote-form" id="quoteForm">
+              <label>Producto o servicio
+                <select id="quoteProduct" required>
+                  <option value="">Selecciona una opción</option>
+                  <option>Tarima de medida especial</option><option>Madera importada de Estados Unidos</option><option>Madera nacional</option><option>Tarima de tacón híbrida</option><option>Tarima de polín</option><option>Tarima reciclada</option><option>Tarima reciclada de polín</option><option>Recolección</option><option>Otro</option>
+                </select>
+              </label>
+              <div class="form-grid">
+                <label>Cantidad aproximada<input id="quoteQty" placeholder="Ej. 200 piezas"></label>
+                <label>Medidas (si aplica)<input id="quoteSize" placeholder="Largo × ancho × alto"></label>
+              </div>
+              <label>Detalles adicionales<textarea id="quoteDetails" rows="3" placeholder="Cuéntanos sobre tu requerimiento"></textarea></label>
+              <button class="btn btn-primary" type="submit">Preparar mi cotización ↗</button>
+            </form>
           </div>
         </div>
       </div>
