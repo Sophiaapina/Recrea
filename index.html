@@ -74,6 +74,18 @@
     .service-icon { width: 54px; height: 54px; border-radius: 16px; background: var(--green-light); display: grid; place-items: center; color: var(--green); font-size: 1.5rem; margin-bottom: 24px; }
     .service-card h3 { margin: 0 0 10px; color: var(--green); font-size: 1.22rem; }
     .service-card p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .ht-section { background: #F4F1E9; }
+    .ht-panel { display:grid; grid-template-columns: .9fr 1.1fr; gap:42px; align-items:start; padding:clamp(26px,5vw,58px); background:#fff; border:1px solid rgba(31,42,68,.08); border-radius:24px; box-shadow:var(--shadow); }
+    .ht-copy .section-title { max-width:560px; }
+    .ht-copy .section-lead { margin:18px 0 26px; }
+    .ht-details { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .ht-stat,.ht-note { padding:22px; border-radius:17px; background:#F7F8FA; border:1px solid #E8EAF0; }
+    .ht-stat strong { display:block; color:var(--green); font-size:2rem; line-height:1.1; margin-bottom:10px; }
+    .ht-stat span,.ht-note p { color:var(--muted); font-size:.91rem; line-height:1.65; }
+    .ht-note strong { color:var(--green); display:block; margin-bottom:8px; }
+    .ht-note p { margin:0; }
+    .ht-bottom { display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; padding:22px 28px; margin-top:18px; border-radius:16px; background:var(--green); color:#fff; }
+    .ht-bottom span { color:rgba(255,255,255,.82); }
     .catalog-cta { margin-top: 28px; padding: 26px 30px; border-radius: 20px; background: var(--green); color: white; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
     .catalog-cta strong, .catalog-cta span { display: block; }
     .catalog-cta strong { font-size: 1.15rem; }
@@ -150,6 +162,8 @@
       .nav > .btn { display: none; }
       .hero { min-height: 590px; }
       .about-grid, .why-grid, .contact-panel { grid-template-columns: 1fr; gap: 38px; }
+      .ht-panel { grid-template-columns:1fr; gap:28px; }
+      .ht-details { grid-template-columns:1fr 1fr; }
       .about-image img { height: 360px; }
       .image-tag { left: 12px; }
       .section-head { display: block; }
@@ -168,6 +182,8 @@
       .hero::after { background: linear-gradient(90deg, rgba(31,42,68,.93), rgba(31,42,68,.72)); }
       section { padding: 72px 0; }
       .checks, .benefits, .gallery-grid { grid-template-columns: 1fr; }
+      .ht-details { grid-template-columns:1fr; }
+      .ht-bottom { align-items:flex-start; flex-direction:column; }
       .catalog-cta { padding: 24px; }
       .gallery-grid img, .gallery-grid img:first-child { height: 245px; grid-column: auto; }
       .contact-cta { padding: 27px; }
@@ -192,6 +208,7 @@
       <div class="nav-links" id="navLinks">
         <a href="#nosotros">Nosotros</a>
         <a href="#servicios">Servicios</a>
+        <a href="#tratamiento-ht">Tratamiento HT</a>
         <a href="#catalogo">Productos</a>
         <a href="#ventajas">Ventajas</a>
         <a href="#proceso">Cómo cotizar</a>
@@ -267,9 +284,38 @@
           </article>
           <article class="service-card">
             <div class="service-icon">♨</div>
-            <h3>Tratamiento térmico HT</h3>
-            <p>Contamos con horno para tratamiento térmico de embalajes de madera. Una alternativa para requerimientos fitosanitarios de embalaje destinado al comercio internacional, conforme a los parámetros aplicables de la NOM-144-SEMARNAT-2017.</p>
+            <h3>Horno de tratamiento térmico HT</h3>
+            <p>Contamos con horno para tratamiento térmico de embalajes de madera. Conoce una alternativa para preparar embalajes de madera destinados al comercio internacional, bajo los parámetros aplicables de la NOM-144-SEMARNAT-2017.</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="ht-section" id="tratamiento-ht">
+      <div class="container">
+        <div class="ht-panel">
+          <div class="ht-copy">
+            <div class="section-kicker">Servicio especializado · NOM-144-SEMARNAT-2017</div>
+            <h2 class="section-title">Tratamiento térmico HT para embalajes de madera.</h2>
+            <p class="section-lead">En RECREA contamos con horno para tratamiento térmico HT. Esta solución está relacionada con los requisitos fitosanitarios aplicables a embalajes de madera utilizados en el comercio internacional.</p>
+            <a class="btn btn-primary" href="#contacto" id="htQuoteButton">Solicitar información sobre HT ↗</a>
+          </div>
+          <div class="ht-details">
+            <div class="ht-stat"><strong>56 °C</strong><span>Temperatura mínima establecida por la norma en el centro de la pieza de madera de mayor espesor.</span></div>
+            <div class="ht-stat"><strong>30 min</strong><span>Tiempo continuo mínimo que debe mantenerse esa temperatura para el tratamiento HT.</span></div>
+            <div class="ht-note">
+              <strong>¿Por qué es importante?</strong>
+              <p>El tratamiento térmico es una medida fitosanitaria para embalajes de madera usados en operaciones de comercio internacional. Su objetivo es reducir el riesgo de dispersión de plagas asociadas a la madera.</p>
+            </div>
+            <div class="ht-note">
+              <strong>Importante sobre la marca oficial</strong>
+              <p>La aplicación del tratamiento reconocido y el uso de la marca fitosanitaria oficial requieren cumplir las disposiciones y contar con la autorización correspondiente. Contar con un horno no equivale, por sí solo, a tener autorización para colocar dicha marca.</p>
+            </div>
+          </div>
+        </div>
+        <div class="ht-bottom">
+          <strong>¿Qué datos nos ayudan a orientarte?</strong>
+          <span>Tipo de embalaje · medidas · cantidad · destino de la mercancía · fecha requerida.</span>
         </div>
       </div>
     </section>
@@ -334,7 +380,9 @@
           <details><summary>¿Qué es una tarima de tacón híbrida?</summary><p>Es una de las opciones del catálogo de RECREA y combina material nuevo con material reciclado.</p></details>
           <details><summary>¿Cómo solicito una cotización?</summary><p>Completa el formulario con el producto, cantidad, medidas y datos de contacto. También puedes escribir directamente al correo de RECREA.</p></details>
           <details><summary>¿Puedo solicitar recolección?</summary><p>RECREA ofrece servicio de recolección. Escríbenos para compartir la ubicación y los detalles de lo que necesitas recolectar.</p></details>
-          <details><summary>¿Cuentan con tratamiento térmico HT?</summary><p>Sí. RECREA cuenta con horno para tratamiento térmico HT de embalajes de madera. La NOM-144-SEMARNAT-2017 establece, para este tratamiento, alcanzar al menos 56 °C en el centro de la pieza de mayor espesor durante 30 minutos continuos. La aplicación del tratamiento y el uso de la marca oficial están sujetos a la autorización correspondiente.</p></details>
+          <details><summary>¿Qué es el tratamiento térmico HT?</summary><p>HT significa Heat Treatment o tratamiento térmico. Es una medida fitosanitaria prevista en la NOM-144-SEMARNAT-2017 para embalajes de madera utilizados en el comercio internacional. La norma establece alcanzar al menos 56 °C en el centro de la pieza de mayor espesor durante 30 minutos continuos. RECREA cuenta con horno para este tipo de tratamiento; consulta disponibilidad y condiciones del servicio.</p></details>
+          <details><summary>¿El horno HT incluye la marca fitosanitaria oficial?</summary><p>No debe asumirse automáticamente. La aplicación de tratamientos reconocidos y el uso de la marca oficial están sujetos a los requisitos y autorizaciones correspondientes. Contar con horno no significa, por sí solo, estar autorizado para colocar la marca.</p></details>
+          <details><summary>¿Qué datos debo compartir para consultar el servicio HT?</summary><p>Indica el tipo de embalaje, dimensiones, cantidad, destino de la mercancía y fecha en que lo necesitas. Con esos datos podremos revisar tu requerimiento.</p></details>
           <details><summary>¿Qué información debo enviar para cotizar?</summary><p>Lo más útil es indicar el tipo de producto, cantidad, dimensiones, material preferido y cualquier especificación importante.</p></details>
         </div>
       </div>
@@ -394,7 +442,7 @@
               <label>Producto o servicio
                 <select id="quoteProduct" required>
                   <option value="">Selecciona una opción</option>
-                  <option>Tarima de medida especial</option><option>Madera importada de Estados Unidos</option><option>Madera nacional</option><option>Tarima de tacón híbrida</option><option>Tarima de polín</option><option>Tarima reciclada</option><option>Tarima reciclada de polín</option><option>Recolección</option><option>Otro</option>
+                  <option>Tarima de medida especial</option><option>Madera importada de Estados Unidos</option><option>Madera nacional</option><option>Tarima de tacón híbrida</option><option>Tarima de polín</option><option>Tarima reciclada</option><option>Tarima reciclada de polín</option><option>Tratamiento térmico HT</option><option>Recolección</option><option>Otro</option>
                 </select>
               </label>
               <div class="form-grid">
@@ -440,6 +488,12 @@
       toggle.textContent = '☰';
     }));
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Seleccionar el servicio HT al entrar desde su llamada a la acción
+    document.getElementById('htQuoteButton')?.addEventListener('click', () => {
+      const select = document.getElementById('quoteProduct');
+      if (select) select.value = 'Tratamiento térmico HT';
+    });
 
     // Enlaces de cotización personalizados desde cada producto
     document.querySelectorAll('#catalogo .service-card').forEach(card => {
