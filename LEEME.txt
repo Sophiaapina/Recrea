@@ -1,0 +1,20 @@
+RECREA - Sitio web en HTML
+
+ARCHIVO PRINCIPAL:
+- index.html: contiene estructura, estilos y JavaScript en un solo archivo.
+
+PARA VERLO:
+1. Descomprime el ZIP.
+2. Abre la carpeta recrea_web.
+3. Haz doble clic en index.html para abrirlo en tu navegador.
+
+PARA PUBLICARLO:
+- Netlify: arrastra la carpeta (o el ZIP descomprimido) a Netlify Drop.
+- GitHub Pages: sube index.html a un repositorio y activa Pages desde Settings.
+- Hosting propio: sube index.html a la carpeta pública del hosting (normalmente public_html).
+
+NOTAS:
+- Los botones de correo y teléfono abren las aplicaciones correspondientes.
+- Las fotografías reutilizan imágenes públicas de la página original; para máxima estabilidad,
+  conviene descargar las fotos originales y guardarlas localmente en una carpeta assets.
+- Verifica que el teléfono, correo y domicilio sigan vigentes antes de publicar.
