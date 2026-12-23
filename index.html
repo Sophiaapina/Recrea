@@ -97,6 +97,16 @@
     .ht-note p { margin:0; }
     .ht-bottom { display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; padding:22px 28px; margin-top:18px; border-radius:16px; background:var(--green); color:#fff; }
     .ht-bottom span { color:rgba(255,255,255,.82); }
+    .about-extra { margin-top:72px; padding-top:52px; border-top:1px solid #e8eaf0; }
+    .about-extra .section-title { max-width:760px; font-size:clamp(1.65rem,3vw,2.4rem); }
+    .about-values { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:24px; }
+    .about-values > div { padding:22px; border:1px solid #e8eaf0; border-radius:16px; background:#fff; }
+    .about-values strong { color:var(--green); font-size:1rem; }
+    .about-values p { margin:8px 0 0; color:var(--muted); font-size:.9rem; }
+    .catalog { padding:58px 0 0; }
+    .catalog .container { width:min(1160px,100%); }
+    .catalog .section-head { margin-bottom:28px; }
+    .catalog .service-grid { grid-template-columns:repeat(3,1fr); }
     .company-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:24px; }
     .company-stats > div { padding:18px; border-radius:15px; background:#F4F1E9; }
     .company-stats strong { display:block; color:var(--green); font-size:1.55rem; }
@@ -191,6 +201,10 @@
       .ht-panel { grid-template-columns:1fr; gap:28px; }
       .purpose-grid { grid-template-columns:1fr; }
       .company-stats { grid-template-columns:1fr; }
+      .about-values { grid-template-columns:1fr; }
+      .about-extra { margin-top:48px; padding-top:36px; }
+      .catalog { padding-top:38px; }
+      .catalog .service-grid { grid-template-columns:1fr; }
       .ht-details { grid-template-columns:1fr 1fr; }
       .about-image img { height: 360px; }
       .image-tag { left: 12px; }
@@ -211,6 +225,7 @@
       section { padding: 72px 0; }
       .checks, .benefits, .gallery-grid { grid-template-columns: 1fr; }
       .ht-details { grid-template-columns:1fr; }
+      .catalog .service-grid { grid-template-columns:1fr; }
       .ht-bottom { align-items:flex-start; flex-direction:column; }
       .catalog-cta { padding: 24px; }
       .gallery-grid img, .gallery-grid img:first-child { height: 245px; grid-column: auto; }
@@ -233,23 +248,14 @@
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
       <div class="nav-links" id="navLinks">
-        <a href="#nosotros">Nosotros</a>
-        <a href="#servicios">Servicios</a>
-        <a href="#catalogo">Productos</a>
-        <details class="nav-more">
-          <summary>Explorar</summary>
-          <div class="nav-dropdown">
-            <a href="#filosofia">Misión y valores</a>
-            <a href="#tratamiento-ht">Tratamiento HT</a>
-            <a href="#ventajas">Ventajas</a>
-            <a href="#proceso">Cómo cotizar</a>
-            <a href="#preguntas">Preguntas frecuentes</a>
-            <a href="#galeria">Galería</a>
-          </div>
-        </details>
+        <a href="#nosotros">Empresa</a>
+        <a href="#servicios">Servicios y productos</a>
+        <a href="#tratamiento-ht">Tratamiento HT</a>
+        <a href="#galeria">Galería</a>
+        <a href="#preguntas">FAQ</a>
         <a href="#contacto">Contacto</a>
       </div>
-      <a class="btn btn-primary" href="#contacto">Solicitar cotización <span>↗</span></a>
+      <a class="btn btn-primary" href="#contacto">Cotizar <span>↗</span></a>
     </nav>
   </header>
 
@@ -293,6 +299,21 @@
           </div>
         </div>
       </div>
+    
+        <div class="about-extra">
+          <div class="section-kicker">RECREA en pocas palabras</div>
+          <h3 class="section-title">Experiencia, capacidad y una forma responsable de trabajar.</h3>
+          <div class="company-stats">
+            <div><strong>2017</strong><span>Año de fundación</span></div>
+            <div><strong>21,000+</strong><span>Tarimas de capacidad mensual</span></div>
+            <div><strong>35+</strong><span>Colaboradores</span></div>
+          </div>
+          <div class="about-values">
+            <div><strong>Misión</strong><p>Proporcionar a nuestros clientes soluciones a sus necesidades, garantizando la distribución con calidad y servicio.</p></div>
+            <div><strong>Visión</strong><p>Ser líderes en la fabricación y reparación de tarimas, generando valor económico, social y ambiental con modelos innovadores y un equipo capacitado.</p></div>
+            <div><strong>Valores</strong><p>Honestidad, empatía, respeto, calidad, puntualidad, competitividad, trabajo en equipo, responsabilidad social y orientación al cliente.</p></div>
+          </div>
+        </div>
     </section>
 
     <section class="services" id="servicios">
@@ -327,6 +348,27 @@
           </article>
         </div>
       </div>
+    
+      <div class="catalog" id="catalogo">
+
+      <div class="container">
+        <div class="section-head">
+          <div><div class="section-kicker">Opciones de producto</div><h2 class="section-title">Tarimas y madera para cada necesidad.</h2></div>
+          <p class="section-lead">Contamos con alternativas de madera nueva y reciclada. Cuéntanos qué requiere tu operación y te ayudamos a encontrar la opción adecuada.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card"><div class="service-icon">⌗</div><h3>Tarima de medida especial</h3><p>Fabricamos tarimas en las medidas que tu empresa necesita. Podemos revisar contigo dimensiones y especificaciones.</p></article>
+          <article class="service-card"><div class="service-icon">▤</div><h3>Madera importada de Estados Unidos</h3><p>Opción de madera importada para proyectos y requerimientos de tarimas.</p></article>
+          <article class="service-card"><div class="service-icon">▥</div><h3>Madera nacional</h3><p>Alternativa de madera nacional para fabricación y soluciones de embalaje.</p></article>
+          <article class="service-card"><div class="service-icon">▦</div><h3>Tarima de tacón híbrida</h3><p>Fabricada con una combinación de material nuevo y reciclado.</p></article>
+          <article class="service-card"><div class="service-icon">▧</div><h3>Tarima de polín</h3><p>Tarimas fabricadas con estructura de polín, de acuerdo con las necesidades de tu operación.</p></article>
+          <article class="service-card"><div class="service-icon">↻</div><h3>Tarima reciclada</h3><p>Una alternativa que aprovecha materiales y extiende su vida útil.</p></article>
+          <article class="service-card"><div class="service-icon">⟳</div><h3>Tarima reciclada de polín</h3><p>Opción reciclada elaborada con polín recuperado.</p></article>
+        </div>
+        <div class="catalog-cta"><div><strong>¿Necesitas una medida diferente?</strong><span>Fabricamos tarimas especiales según las dimensiones que nos solicites.</span></div><a class="btn btn-primary" href="#contacto">Cotizar una medida especial ↗</a></div>
+      </div>
+    
+</div>
     </section>
 
     <section class="ht-section" id="tratamiento-ht">
@@ -355,66 +397,13 @@
       </div>
     </section>
 
-    <section class="catalog" id="catalogo">
-      <div class="container">
-        <div class="section-head">
-          <div><div class="section-kicker">Opciones de producto</div><h2 class="section-title">Tarimas y madera para cada necesidad.</h2></div>
-          <p class="section-lead">Contamos con alternativas de madera nueva y reciclada. Cuéntanos qué requiere tu operación y te ayudamos a encontrar la opción adecuada.</p>
-        </div>
-        <div class="service-grid">
-          <article class="service-card"><div class="service-icon">⌗</div><h3>Tarima de medida especial</h3><p>Fabricamos tarimas en las medidas que tu empresa necesita. Podemos revisar contigo dimensiones y especificaciones.</p></article>
-          <article class="service-card"><div class="service-icon">▤</div><h3>Madera importada de Estados Unidos</h3><p>Opción de madera importada para proyectos y requerimientos de tarimas.</p></article>
-          <article class="service-card"><div class="service-icon">▥</div><h3>Madera nacional</h3><p>Alternativa de madera nacional para fabricación y soluciones de embalaje.</p></article>
-          <article class="service-card"><div class="service-icon">▦</div><h3>Tarima de tacón híbrida</h3><p>Fabricada con una combinación de material nuevo y reciclado.</p></article>
-          <article class="service-card"><div class="service-icon">▧</div><h3>Tarima de polín</h3><p>Tarimas fabricadas con estructura de polín, de acuerdo con las necesidades de tu operación.</p></article>
-          <article class="service-card"><div class="service-icon">↻</div><h3>Tarima reciclada</h3><p>Una alternativa que aprovecha materiales y extiende su vida útil.</p></article>
-          <article class="service-card"><div class="service-icon">⟳</div><h3>Tarima reciclada de polín</h3><p>Opción reciclada elaborada con polín recuperado.</p></article>
-        </div>
-        <div class="catalog-cta"><div><strong>¿Necesitas una medida diferente?</strong><span>Fabricamos tarimas especiales según las dimensiones que nos solicites.</span></div><a class="btn btn-primary" href="#contacto">Cotizar una medida especial ↗</a></div>
-      </div>
-    </section>
+    
 
-    <section id="proceso">
-      <div class="container">
-        <div class="section-kicker">Fácil y directo</div>
-        <h2 class="section-title">¿Cómo solicitar tu cotización?</h2>
-        <p class="section-lead">Comparte la información básica de tu necesidad. Nuestro equipo podrá revisar los detalles y dar seguimiento contigo.</p>
-        <div class="steps-grid">
-          <article class="step-card"><div class="step-number">01</div><h3>Cuéntanos qué necesitas</h3><p>Selecciona el tipo de tarima o madera y describe brevemente tu requerimiento.</p></article>
-          <article class="step-card"><div class="step-number">02</div><h3>Comparte medidas y cantidad</h3><p>Si aplica, indica largo, ancho, alto y número aproximado de piezas para entender mejor tu solicitud.</p></article>
-          <article class="step-card"><div class="step-number">03</div><h3>Recibe seguimiento</h3><p>Envíanos tus datos de contacto para que el equipo de RECREA pueda revisar tu solicitud.</p></article>
-        </div>
-        <div style="margin-top:28px"><a class="btn btn-primary" href="#contacto">Empezar mi cotización ↗</a></div>
-      </div>
-    </section>
+    
 
-    <section id="ventajas">
-      <div class="container why-grid">
-        <div>
-          <div class="section-kicker">¿Por qué RECREA?</div>
-          <h2 class="section-title">Un aliado que entiende lo que tu empresa necesita.</h2>
-          <p class="section-lead">Nos importa construir relaciones de trabajo basadas en la calidad, el servicio y la confianza.</p>
-        </div>
-        <div class="benefits">
-          <div class="benefit"><strong>Calidad</strong><p>Productos enfocados en cumplir las especificaciones de nuestros clientes.</p></div>
-          <div class="benefit"><strong>Equipo</strong><p>Un equipo de trabajo integrado y un excelente ambiente laboral.</p></div>
-          <div class="benefit"><strong>Precio competitivo</strong><p>Una relación calidad-precio que ayuda a cuidar los costos de tu operación.</p></div>
-          <div class="benefit"><strong>Compromiso</strong><p>Puntualidad en entregas y recolecciones, con enfoque en la mejora continua.</p></div>
-        </div>
-      </div>
-    </section>
+    
 
-    <section class="company-purpose" id="filosofia">
-      <div class="container">
-        <div class="section-kicker">Nuestra filosofía</div>
-        <h2 class="section-title">Trabajamos para generar valor.</h2>
-        <div class="purpose-grid">
-          <article class="purpose-card"><span>MISIÓN</span><h3>Soluciones con calidad y servicio.</h3><p>Proporcionar a nuestros clientes soluciones a sus necesidades, garantizando la distribución con calidad y servicio.</p></article>
-          <article class="purpose-card"><span>VISIÓN</span><h3>Crecer generando valor.</h3><p>Ser líderes en la fabricación y reparación de tarimas de madera, generando valor económico, social y ambiental mediante modelos de negocio innovadores y el trabajo de un equipo capacitado.</p></article>
-          <article class="purpose-card"><span>VALORES</span><h3>La forma en que trabajamos.</h3><p>Honestidad · Empatía · Respeto · Calidad · Puntualidad · Competitividad · Trabajo en equipo · Responsabilidad social · Orientación al cliente.</p></article>
-        </div>
-      </div>
-    </section>
+    
 
     <section class="faq" id="preguntas">
       <div class="container">
@@ -423,14 +412,8 @@
         <p class="section-lead">Información útil para preparar tu solicitud de tarimas, madera o recolección.</p>
         <div class="faq-list">
           <details><summary>¿Pueden fabricar tarimas con medidas especiales?</summary><p>Sí. Comparte las dimensiones que necesitas y la cantidad aproximada para que podamos revisar tu requerimiento.</p></details>
-          <details><summary>¿Qué opciones de materiales manejan?</summary><p>El catálogo incluye madera importada de Estados Unidos, madera nacional, opciones nuevas y alternativas recicladas.</p></details>
           <details><summary>¿Qué es una tarima de tacón híbrida?</summary><p>Es una de las opciones del catálogo de RECREA y combina material nuevo con material reciclado.</p></details>
-          <details><summary>¿Cómo solicito una cotización?</summary><p>Completa el formulario con el producto, cantidad, medidas y datos de contacto. También puedes escribir directamente al correo de RECREA.</p></details>
           <details><summary>¿Puedo solicitar recolección de residuos?</summary><p>Sí. RECREA ofrece servicio de recolección de residuos para empresas. Comparte la ubicación, el tipo de residuo, el volumen aproximado y la fecha en que necesitas el servicio para revisar tu solicitud.</p></details>
-          <details><summary>¿RECREA cuenta con certificación NOM-144-SEMARNAT-2017?</summary><p>Sí. RECREA cuenta con certificación conforme a la NOM-144-SEMARNAT-2017 y con horno para tratamiento fitosanitario con capacidad para 400 tarimas. Para pedidos que solicitan el tratamiento, se utiliza madera descortezada, se aplica el proceso HT y al finalizar se coloca la marca correspondiente conforme a la certificación.</p></details>
-          <details><summary>¿Qué es el tratamiento térmico HT?</summary><p>HT significa Heat Treatment o tratamiento térmico. La NOM-144-SEMARNAT-2017 establece alcanzar al menos 56 °C en el centro de la pieza de mayor espesor durante 30 minutos continuos. El proceso es una medida fitosanitaria para embalajes de madera utilizados en el comercio internacional.</p></details>
-          <details><summary>¿Qué datos debo compartir para consultar el servicio HT?</summary><p>Indica el tipo de embalaje, dimensiones, cantidad, destino de la mercancía y fecha en que lo necesitas. Con esos datos podremos revisar tu requerimiento.</p></details>
-          <details><summary>¿Qué información debo enviar para cotizar?</summary><p>Lo más útil es indicar el tipo de producto, cantidad, dimensiones, material preferido y cualquier especificación importante.</p></details>
         </div>
       </div>
     </section>
