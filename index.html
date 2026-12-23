@@ -498,7 +498,7 @@
       const size = document.getElementById('quoteSize').value || 'No especificadas';
       const details = document.getElementById('quoteDetails').value || 'Sin comentarios adicionales';
       const subject = encodeURIComponent('Cotización RECREA - ' + product);
-      const body = encodeURIComponent('Hola, quiero solicitar una cotización.\n\nProducto o servicio: ' + product + '\nCantidad: ' + qty + '\nMedidas: ' + size + '\nDetalles: ' + details);
+      const body = encodeURIComponent('Hola, quiero solicitar una cotización.\n\nNombre: ' + name + '\nEmpresa: ' + company + '\nCorreo: ' + email + '\nTeléfono: ' + phone + '\nProducto o servicio: ' + product + '\nCantidad: ' + qty + '\nMedidas: ' + size + '\nDetalles: ' + details);
       window.location.href = 'mailto:administracion@recicladoscreativos.com?subject=' + subject + '&body=' + body;
     });
 
