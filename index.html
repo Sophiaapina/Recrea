@@ -97,12 +97,13 @@
     .ht-note p { margin:0; }
     .ht-bottom { display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; padding:22px 28px; margin-top:18px; border-radius:16px; background:var(--green); color:#fff; }
     .ht-bottom span { color:rgba(255,255,255,.82); }
-    .about-extra { margin-top:72px; padding-top:52px; border-top:1px solid #e8eaf0; }
-    .about-extra .section-title { max-width:760px; font-size:clamp(1.65rem,3vw,2.4rem); }
-    .about-values { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:24px; }
-    .about-values > div { padding:22px; border:1px solid #e8eaf0; border-radius:16px; background:#fff; }
-    .about-values strong { color:var(--green); font-size:1rem; }
-    .about-values p { margin:8px 0 0; color:var(--muted); font-size:.9rem; }
+    .about-extra { width:100%; max-width:1160px; margin:64px auto 0; padding:48px 0 0; border-top:1px solid #e8eaf0; }
+    .about-extra .section-title { max-width:760px; margin:10px 0 0; font-size:clamp(1.65rem,3vw,2.4rem); }
+    .about-values { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:28px; align-items:stretch; }
+    .about-values article { min-width:0; padding:26px; border:1px solid #e8eaf0; border-radius:16px; background:#fff; }
+    .about-values article > span { display:block; margin-bottom:18px; color:var(--gold); font-size:.76rem; font-weight:800; letter-spacing:.12em; }
+    .about-values strong { display:block; color:var(--green); font-size:1.12rem; margin-bottom:10px; }
+    .about-values p { margin:0; color:var(--muted); font-size:.92rem; line-height:1.7; }
     .catalog { padding:58px 0 0; }
     .catalog .container { width:min(1160px,100%); }
     .catalog .section-head { margin-bottom:28px; }
@@ -301,17 +302,12 @@
       </div>
     
         <div class="about-extra">
-          <div class="section-kicker">RECREA en pocas palabras</div>
+          <div class="section-kicker">Nuestra esencia</div>
           <h3 class="section-title">Experiencia, capacidad y una forma responsable de trabajar.</h3>
-          <div class="company-stats">
-            <div><strong>2017</strong><span>Año de fundación</span></div>
-            <div><strong>21,000+</strong><span>Tarimas de capacidad mensual</span></div>
-            <div><strong>35+</strong><span>Colaboradores</span></div>
-          </div>
           <div class="about-values">
-            <div><strong>Misión</strong><p>Proporcionar a nuestros clientes soluciones a sus necesidades, garantizando la distribución con calidad y servicio.</p></div>
-            <div><strong>Visión</strong><p>Ser líderes en la fabricación y reparación de tarimas, generando valor económico, social y ambiental con modelos innovadores y un equipo capacitado.</p></div>
-            <div><strong>Valores</strong><p>Honestidad, empatía, respeto, calidad, puntualidad, competitividad, trabajo en equipo, responsabilidad social y orientación al cliente.</p></div>
+            <article><span>01</span><strong>Misión</strong><p>Proporcionar a nuestros clientes soluciones a sus necesidades, garantizando la distribución con calidad y servicio.</p></article>
+            <article><span>02</span><strong>Visión</strong><p>Ser líderes en la fabricación y reparación de tarimas, generando valor económico, social y ambiental con modelos innovadores y un equipo capacitado.</p></article>
+            <article><span>03</span><strong>Valores</strong><p>Honestidad, empatía, respeto, calidad, puntualidad, competitividad, trabajo en equipo, responsabilidad social y orientación al cliente.</p></article>
           </div>
         </div>
     </section>
