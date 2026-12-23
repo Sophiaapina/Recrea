@@ -86,6 +86,16 @@
     .ht-note p { margin:0; }
     .ht-bottom { display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; padding:22px 28px; margin-top:18px; border-radius:16px; background:var(--green); color:#fff; }
     .ht-bottom span { color:rgba(255,255,255,.82); }
+    .company-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:24px; }
+    .company-stats > div { padding:18px; border-radius:15px; background:#F4F1E9; }
+    .company-stats strong { display:block; color:var(--green); font-size:1.55rem; }
+    .company-stats span { display:block; color:var(--muted); font-size:.82rem; line-height:1.45; margin-top:5px; }
+    .company-purpose { background:#F4F1E9; }
+    .purpose-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:28px; }
+    .purpose-card { padding:28px; border-radius:18px; background:#fff; border:1px solid rgba(31,42,68,.08); }
+    .purpose-card > span { color:var(--gold); font-weight:800; font-size:.76rem; letter-spacing:.12em; }
+    .purpose-card h3 { color:var(--green); margin:12px 0 10px; font-size:1.25rem; }
+    .purpose-card p { color:var(--muted); line-height:1.7; margin:0; font-size:.94rem; }
     .catalog-cta { margin-top: 28px; padding: 26px 30px; border-radius: 20px; background: var(--green); color: white; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
     .catalog-cta strong, .catalog-cta span { display: block; }
     .catalog-cta strong { font-size: 1.15rem; }
@@ -163,6 +173,8 @@
       .hero { min-height: 590px; }
       .about-grid, .why-grid, .contact-panel { grid-template-columns: 1fr; gap: 38px; }
       .ht-panel { grid-template-columns:1fr; gap:28px; }
+      .purpose-grid { grid-template-columns:1fr; }
+      .company-stats { grid-template-columns:1fr; }
       .ht-details { grid-template-columns:1fr 1fr; }
       .about-image img { height: 360px; }
       .image-tag { left: 12px; }
@@ -207,6 +219,7 @@
       <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
       <div class="nav-links" id="navLinks">
         <a href="#nosotros">Nosotros</a>
+        <a href="#filosofia">Misión y valores</a>
         <a href="#servicios">Servicios</a>
         <a href="#tratamiento-ht">Tratamiento HT</a>
         <a href="#catalogo">Productos</a>
@@ -245,13 +258,18 @@
         <div class="about-copy">
           <div class="section-kicker">Quiénes somos</div>
           <h2 class="section-title">Experiencia y compromiso en cada entrega.</h2>
-          <p>En RECREA nos especializamos en la fabricación y venta de tarimas de madera, con un enfoque en la mejora continua y en ofrecer soluciones que respondan a las necesidades de nuestros clientes.</p>
-          <p>Trabajamos para cumplir con la puntualidad en cada entrega y recolección, ofreciendo productos de calidad, tanto nuevos como reciclados. Buscamos ser un aliado confiable dentro de la cadena de valor de las industrias con las que colaboramos.</p>
+          <p>Fundada en 2017, RECREA se especializa en la fabricación y venta de tarimas de madera nuevas y recicladas, así como en servicios de recolección. Trabajamos con un enfoque de mejora continua para ofrecer soluciones personalizadas que respondan a las necesidades de cada cliente.</p>
+          <p>Somos parte de la cadena de valor de distintas industrias. Nos comprometemos con la calidad, la puntualidad en las entregas y recolecciones, y el trabajo coordinado con nuestros clientes para atender sus requerimientos.</p>
           <div class="checks">
             <div class="check"><b>✓</b> Atención a tus necesidades</div>
             <div class="check"><b>✓</b> Entregas y recolecciones</div>
             <div class="check"><b>✓</b> Productos nuevos y reciclados</div>
             <div class="check"><b>✓</b> Mejora continua</div>
+          </div>
+          <div class="company-stats">
+            <div><strong>2017</strong><span>Año de fundación</span></div>
+            <div><strong>21,000+</strong><span>Tarimas de capacidad de producción mensual</span></div>
+            <div><strong>35+</strong><span>Colaboradores</span></div>
           </div>
         </div>
       </div>
@@ -297,20 +315,17 @@
           <div class="ht-copy">
             <div class="section-kicker">Servicio especializado · NOM-144-SEMARNAT-2017</div>
             <h2 class="section-title">Tratamiento térmico HT para embalajes de madera.</h2>
-            <p class="section-lead">En RECREA contamos con horno para tratamiento térmico HT. Esta solución está relacionada con los requisitos fitosanitarios aplicables a embalajes de madera utilizados en el comercio internacional.</p>
+            <p class="section-lead">RECREA cuenta con certificación conforme a la NOM-144-SEMARNAT-2017 y con horno especializado para tratamiento fitosanitario, con capacidad para 400 tarimas.</p>
+            <p>Cuando el cliente solicita el tratamiento HT, las tarimas se fabrican con madera descortezada y se someten al proceso térmico establecido. Al concluir, las tarimas tratadas se sellan con la marca correspondiente, conforme a la certificación.</p>
             <a class="btn btn-primary" href="#contacto" id="htQuoteButton">Solicitar información sobre HT ↗</a>
           </div>
           <div class="ht-details">
-            <div class="ht-stat"><strong>56 °C</strong><span>Temperatura mínima establecida por la norma en el centro de la pieza de madera de mayor espesor.</span></div>
-            <div class="ht-stat"><strong>30 min</strong><span>Tiempo continuo mínimo que debe mantenerse esa temperatura para el tratamiento HT.</span></div>
-            <div class="ht-note">
-              <strong>¿Por qué es importante?</strong>
-              <p>El tratamiento térmico es una medida fitosanitaria para embalajes de madera usados en operaciones de comercio internacional. Su objetivo es reducir el riesgo de dispersión de plagas asociadas a la madera.</p>
-            </div>
-            <div class="ht-note">
-              <strong>Importante sobre la marca oficial</strong>
-              <p>La aplicación del tratamiento reconocido y el uso de la marca fitosanitaria oficial requieren cumplir las disposiciones y contar con la autorización correspondiente. Contar con un horno no equivale, por sí solo, a tener autorización para colocar dicha marca.</p>
-            </div>
+            <div class="ht-stat"><strong>56 °C</strong><span>Temperatura mínima en el centro de la pieza de madera de mayor espesor.</span></div>
+            <div class="ht-stat"><strong>30 min</strong><span>Tiempo mínimo continuo de exposición a la temperatura requerida.</span></div>
+            <div class="ht-stat"><strong>400</strong><span>Tarimas de capacidad del horno para tratamiento fitosanitario.</span></div>
+            <div class="ht-note"><strong>Madera descortezada</strong><p>Para los pedidos que solicitan tratamiento, las tarimas se fabrican con madera descortezada y posteriormente pasan por el proceso térmico HT.</p></div>
+            <div class="ht-note"><strong>Identificación del tratamiento</strong><p>Al finalizar el proceso, las tarimas tratadas se sellan con la marca correspondiente, conforme a la certificación y los requisitos aplicables.</p></div>
+            <div class="ht-note"><strong>Beneficio para exportación</strong><p>El tratamiento ayuda a cumplir los requisitos fitosanitarios aplicables al embalaje de madera en el comercio internacional y a reducir el riesgo de transportar plagas asociadas a la madera.</p></div>
           </div>
         </div>
         <div class="ht-bottom">
@@ -369,6 +384,18 @@
       </div>
     </section>
 
+    <section class="company-purpose" id="filosofia">
+      <div class="container">
+        <div class="section-kicker">Nuestra filosofía</div>
+        <h2 class="section-title">Trabajamos para generar valor.</h2>
+        <div class="purpose-grid">
+          <article class="purpose-card"><span>MISIÓN</span><h3>Soluciones con calidad y servicio.</h3><p>Proporcionar a nuestros clientes soluciones a sus necesidades, garantizando la distribución con calidad y servicio.</p></article>
+          <article class="purpose-card"><span>VISIÓN</span><h3>Crecer generando valor.</h3><p>Ser líderes en la fabricación y reparación de tarimas de madera, generando valor económico, social y ambiental mediante modelos de negocio innovadores y el trabajo de un equipo capacitado.</p></article>
+          <article class="purpose-card"><span>VALORES</span><h3>La forma en que trabajamos.</h3><p>Honestidad · Empatía · Respeto · Calidad · Puntualidad · Competitividad · Trabajo en equipo · Responsabilidad social · Orientación al cliente.</p></article>
+        </div>
+      </div>
+    </section>
+
     <section class="faq" id="preguntas">
       <div class="container">
         <div class="section-kicker">Resolvemos tus dudas</div>
@@ -380,8 +407,8 @@
           <details><summary>¿Qué es una tarima de tacón híbrida?</summary><p>Es una de las opciones del catálogo de RECREA y combina material nuevo con material reciclado.</p></details>
           <details><summary>¿Cómo solicito una cotización?</summary><p>Completa el formulario con el producto, cantidad, medidas y datos de contacto. También puedes escribir directamente al correo de RECREA.</p></details>
           <details><summary>¿Puedo solicitar recolección?</summary><p>RECREA ofrece servicio de recolección. Escríbenos para compartir la ubicación y los detalles de lo que necesitas recolectar.</p></details>
-          <details><summary>¿Qué es el tratamiento térmico HT?</summary><p>HT significa Heat Treatment o tratamiento térmico. Es una medida fitosanitaria prevista en la NOM-144-SEMARNAT-2017 para embalajes de madera utilizados en el comercio internacional. La norma establece alcanzar al menos 56 °C en el centro de la pieza de mayor espesor durante 30 minutos continuos. RECREA cuenta con horno para este tipo de tratamiento; consulta disponibilidad y condiciones del servicio.</p></details>
-          <details><summary>¿El horno HT incluye la marca fitosanitaria oficial?</summary><p>No debe asumirse automáticamente. La aplicación de tratamientos reconocidos y el uso de la marca oficial están sujetos a los requisitos y autorizaciones correspondientes. Contar con horno no significa, por sí solo, estar autorizado para colocar la marca.</p></details>
+          <details><summary>¿RECREA cuenta con certificación NOM-144-SEMARNAT-2017?</summary><p>Sí. RECREA cuenta con certificación conforme a la NOM-144-SEMARNAT-2017 y con horno para tratamiento fitosanitario con capacidad para 400 tarimas. Para pedidos que solicitan el tratamiento, se utiliza madera descortezada, se aplica el proceso HT y al finalizar se coloca la marca correspondiente conforme a la certificación.</p></details>
+          <details><summary>¿Qué es el tratamiento térmico HT?</summary><p>HT significa Heat Treatment o tratamiento térmico. La NOM-144-SEMARNAT-2017 establece alcanzar al menos 56 °C en el centro de la pieza de mayor espesor durante 30 minutos continuos. El proceso es una medida fitosanitaria para embalajes de madera utilizados en el comercio internacional.</p></details>
           <details><summary>¿Qué datos debo compartir para consultar el servicio HT?</summary><p>Indica el tipo de embalaje, dimensiones, cantidad, destino de la mercancía y fecha en que lo necesitas. Con esos datos podremos revisar tu requerimiento.</p></details>
           <details><summary>¿Qué información debo enviar para cotizar?</summary><p>Lo más útil es indicar el tipo de producto, cantidad, dimensiones, material preferido y cualquier especificación importante.</p></details>
         </div>
